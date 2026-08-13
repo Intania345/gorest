@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.9.6 on darwin)" generated="2026-08-13T21:43:41.093187" rpa="false" schemaversion="5">
+<suite id="s1" name="Api-Test" source="/Users/macbook/Documents/gorest/api-test.robot">
+<test id="s1-t1" name="Scenario 1: Create A New Employee Entry" line="48">
+<kw name="Create employee data">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-08-13T21:43:41.350894" level="INFO">&amp;{headers} = { Authorization=Bearer e2383646ccc5b612e5e9b12d36fb34b448a6db270b64f49bf1aa6545215a5260 | Content-Type=application/json }</msg>
+<var>&amp;{headers}</var>
+<arg>Authorization=Bearer ${TOKEN}</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.350595" elapsed="0.000326"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-08-13T21:43:41.351173" level="INFO">{'Authorization': 'Bearer e2383646ccc5b612e5e9b12d36fb34b448a6db270b64f49bf1aa6545215a5260', 'Content-Type': 'application/json'}</msg>
+<arg>${headers}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.351028" elapsed="0.000174"/>
+</kw>
+<kw name="Name" owner="FakerLibrary">
+<msg time="2026-08-13T21:43:41.351452" level="INFO">${name} = Nancy Gray</msg>
+<var>${name}</var>
+<doc>:example: 'John Doe'</doc>
+<status status="PASS" start="2026-08-13T21:43:41.351262" elapsed="0.000205"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-08-13T21:43:41.351656" level="INFO">Nancy Gray</msg>
+<arg>${name}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.351526" elapsed="0.000155"/>
+</kw>
+<kw name="Generate Random String" owner="String">
+<msg time="2026-08-13T21:43:41.351900" level="INFO">${random_string} = dxyvcrpk</msg>
+<var>${random_string}</var>
+<arg>8</arg>
+<arg>[LOWER]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.351741" elapsed="0.000174"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-13T21:43:41.352131" level="INFO">${email} = dxyvcrpk@example.com</msg>
+<var>${email}</var>
+<arg>${random_string}@example.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.351979" elapsed="0.000166"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-08-13T21:43:41.352327" level="INFO">dxyvcrpk@example.com</msg>
+<arg>${email}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.352207" elapsed="0.000145"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-08-13T21:43:41.352609" level="INFO">${gender} = female</msg>
+<var>${gender}</var>
+<arg>random.choice(['male', 'female'])</arg>
+<arg>modules=random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.352411" elapsed="0.000213"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-08-13T21:43:41.352810" level="INFO">female</msg>
+<arg>${gender}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.352688" elapsed="0.000147"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-08-13T21:43:41.353066" level="INFO">${status} = inactive</msg>
+<var>${status}</var>
+<arg>random.choice(['active', 'inactive'])</arg>
+<arg>modules=random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.352892" elapsed="0.000189"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-08-13T21:43:41.353263" level="INFO">female</msg>
+<arg>${gender}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.353143" elapsed="0.000144"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-08-13T21:43:41.353476" level="INFO">${body} = {}</msg>
+<var>${body}</var>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.353348" elapsed="0.000142"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${body}</arg>
+<arg>name=${name}</arg>
+<arg>gender=${gender}</arg>
+<arg>email=${email}</arg>
+<arg>status=${status}</arg>
+<doc>Adds the given ``key_value_pairs`` and/or ``items`` to the ``dictionary``.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.353546" elapsed="0.000238"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-08-13T21:43:41.353958" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>gorest</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=True</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-08-13T21:43:41.353852" elapsed="0.000216"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-08-13T21:43:41.733474" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
+ path_url=/public/v2/users 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer e2383646ccc5b612e5e9b12d36fb34b448a6db270b64f49bf1aa6545215a5260', 'Content-Type': 'application/json', 'Content-Length': '97'} 
+ body=b'{"name": "Nancy Gray", "gender": "female", "email": "dxyvcrpk@example.com", "status": "inactive"}' 
+ </msg>
+<msg time="2026-08-13T21:43:41.733747" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
+ status=201, reason=Created 
+ headers={'Date': 'Thu, 13 Aug 2026 14:43:41 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '103', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-r7AYKmrWlJ9ZL5vZ0GytDQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"79a93997f27d9051bd7eb9376f01e7c2"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'location': 'https://gorest.co.in/public/v2/users/8577500', 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'f2837c78-a846-486c-8b1b-3a16802e83a9', 'x-runtime': '0.054731', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=YlDFhwFmQ8mm7IU57Z61nMLPCQY1lRwY9vSMiaDCyrZbdzTu3G%2Bbx5OB9fWzZG4e2lpIVhUoFuxNx0sG9yw%2B7UTkYTuIKuJV%2BB1UwvfmyR6k%2BddcXXoL8Ppp9%2B1B7yA%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2a87e586dd5fe07-SIN', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={"id":8577500,"name":"Nancy Gray","email":"dxyvcrpk@example.com","gender":"female","status":"inactive"} 
+ </msg>
+<msg time="2026-08-13T21:43:41.734056" level="INFO">${response} = &lt;Response [201]&gt;</msg>
+<var>${response}</var>
+<arg>gorest</arg>
+<arg>/public/v2/users</arg>
+<arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.354133" elapsed="0.379979"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${response}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.734714" elapsed="0.000731"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>201</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.735651" elapsed="0.000341"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-08-13T21:43:41.737121" level="INFO">${user_id} = 8577500</msg>
+<var>${user_id}</var>
+<arg>${response.json()}</arg>
+<arg>id</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.736204" elapsed="0.000959"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-08-13T21:43:41.737801" level="INFO">${id_as_string} = 8577500</msg>
+<var>${id_as_string}</var>
+<arg>${user_id}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.737336" elapsed="0.000504"/>
+</kw>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${id_as_string}</arg>
+<arg>^\\d+$</arg>
+<doc>Fails if ``string`` does not match ``pattern`` as a regular expression.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.738003" elapsed="0.000601"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Employee data : ${name} | ${email} | ${gender} | ${status}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.738835" elapsed="0.000671"/>
+</kw>
+<status status="PASS" start="2026-08-13T21:43:41.349920" elapsed="0.389710"/>
+</kw>
+<tag>Scenario1</tag>
+<status status="PASS" start="2026-08-13T21:43:41.349460" elapsed="0.390438"/>
+</test>
+<test id="s1-t2" name="Scenario 2: Verify Status For First Entry" line="53">
+<kw name="Verify Status For First Entry">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-08-13T21:43:41.741711" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>gorest</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=True</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-08-13T21:43:41.741452" elapsed="0.000391"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-08-13T21:43:42.159063" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users 
+ path_url=/public/v2/users 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-08-13T21:43:42.159646" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users 
+ status=200, reason=OK 
+ headers={'Date': 'Thu, 13 Aug 2026 14:43:42 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-MEKkx2WQROUYwV2nbEPBPg=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"dcdf2214cef98f093a9d819a50d380bb"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-links-current': 'https://gorest.co.in/public/v2/users?page=1', 'x-links-next': 'https://gorest.co.in/public/v2/users?page=2', 'x-links-previous': '', 'x-pagination-limit': '10', 'x-pagination-page': '1', 'x-pagination-pages': '294', 'x-pagination-total': '2937', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': '842fe8ed-7674-4e4c-9499-8b16770cf1d6', 'x-runtime': '0.029792', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=wknB%2BKlFZSJfVJwC53SrzFftFaOuVBQPVk1LPFpYX8%2BsQRl%2B%2F8ncLiMkhQoidHvFje9%2BYrD7dH%2FdFlElOzdEuxGSVWDF%2Bcv%2BZuVYV9dC2y9pGaDLQSW%2BZF1NzhiQHgw%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a2a87e5aeb5e2af5-SIN', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body=[{"id":8577282,"name":"Mr. Suresh Khanna","email":"mr_khanna_suresh@veum.example","gender":"male","status":"inactive"},{"id":8577280,"name":"Alok Guha","email":"guha_alok@krajcik.test","gender":"female","status":"active"},{"id":8577279,"name":"Dr. Sucheta Chaturvedi","email":"dr_chaturvedi_sucheta@ledner.test","gender":"male","status":"inactive"},{"id":8577278,"name":"Ambar Rana","email":"ambar_rana@becker.example","gender":"male","status":"active"},{"id":8577277,"name":"Jyotis Pothuvaal","email":"pothuvaal_jyotis@blanda.example","gender":"female","status":"active"},{"id":8577276,"name":"Jai Mehra VM","email":"jai_mehra_vm@mclaughlin.example","gender":"female","status":"active"},{"id":8577275,"name":"Hari Khan","email":"khan_hari@schaefer.test","gender":"female","status":"inactive"},{"id":8577274,"name":"Ms. Oormila Somayaji","email":"somayaji_oormila_ms@abshire.test","gender":"male","status":"inactive"},{"id":8577272,"name":"Anil Shah MD","email":"shah_anil_md@harber-mayer.test","gender":"female","status":"active"},{"id":8577271,"name":"Divjot Namboothiri","email":"divjot_namboothiri@ratke-predovic.example","gender":"male","status":"inactive"}] 
+ </msg>
+<msg time="2026-08-13T21:43:42.160344" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>gorest</arg>
+<arg>/public/v2/users</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-08-13T21:43:41.741941" elapsed="0.418493"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-08-13T21:43:42.162040" level="INFO">&lt;Response [200]&gt;</msg>
+<arg>${response}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-08-13T21:43:42.160960" elapsed="0.001200"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-08-13T21:43:42.162439" elapsed="0.000483"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-13T21:43:42.165180" level="INFO">${users_list} = [{'id': 8577282, 'name': 'Mr. Suresh Khanna', 'email': 'mr_khanna_suresh@veum.example', 'gender': 'male', 'status': 'inactive'}, {'id': 8577280, 'name': 'Alok Guha', 'email': 'guha_alok@krajcik.test',...</msg>
+<var>${users_list}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-13T21:43:42.163217" elapsed="0.002074"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<msg time="2026-08-13T21:43:42.166096" level="INFO">${first_user} = {'id': 8577282, 'name': 'Mr. Suresh Khanna', 'email': 'mr_khanna_suresh@veum.example', 'gender': 'male', 'status': 'inactive'}</msg>
+<var>${first_user}</var>
+<arg>${users_list}</arg>
+<arg>0</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="PASS" start="2026-08-13T21:43:42.165663" elapsed="0.000493"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-08-13T21:43:42.166686" level="INFO">${status} = inactive</msg>
+<var>${status}</var>
+<arg>${first_user}</arg>
+<arg>status</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-08-13T21:43:42.166358" elapsed="0.000551"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>'${status}' in ['active', 'inactive']</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-08-13T21:43:42.167111" elapsed="0.000640"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>User list : ${users_list}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-08-13T21:43:42.167942" elapsed="0.000690"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Status for first entry : ${status}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-08-13T21:43:42.168871" elapsed="0.000575"/>
+</kw>
+<status status="PASS" start="2026-08-13T21:43:41.741202" elapsed="0.428370"/>
+</kw>
+<tag>Scenario2</tag>
+<status status="PASS" start="2026-08-13T21:43:41.740420" elapsed="0.429436"/>
+</test>
+<status status="PASS" start="2026-08-13T21:43:41.094362" elapsed="1.076288"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">Scenario1</stat>
+<stat pass="1" fail="0" skip="0">Scenario2</stat>
+</tag>
+<suite>
+<stat name="Api-Test" id="s1" pass="2" fail="0" skip="0">Api-Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
