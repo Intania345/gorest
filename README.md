@@ -44,3 +44,12 @@ or
 robot -i Scenario2 api-test.robot
 ```
 
+## Evidence files
+```
+log.html
+```
+and
+```
+report.html
+```
+
